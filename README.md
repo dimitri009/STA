@@ -266,3 +266,38 @@ Each association contains:
 - OCR confidence
 - Bounding boxes
 - Association cost
+
+---
+
+## Acknowledgements
+
+This work builds upon several excellent open-source projects:
+
+- **RF-DETR** – Object detection framework used for engineering symbol detection.  
+  GitHub: https://github.com/roboflow/rf-detr
+
+- **SAHI** – Slicing Aided Hyper Inference used for high-resolution tiled object detection.  
+  GitHub: https://github.com/obss/sahi
+
+- **PP-OCRv5 (PaddleOCR)** – OCR framework used for text detection and recognition in P&ID diagrams.  
+  Project page: https://www.paddleocr.ai/main/en/version3.x/algorithm/PP-OCRv5/PP-OCRv5.html  
+  Paper: https://arxiv.org/abs/2603.24373
+
+We gratefully acknowledge the authors and contributors of these projects for making their work publicly available.
+
+---
+
+## Citation
+
+If you use this repository or the pre-trained model in your research, please cite our paper:
+
+```bibtex
+@inproceedings{mbakop2026symboltag,
+  title={Automatic Instrument-Tag Extraction and Association from Scanned P\&ID Drawings},
+  author={Mbakop Dimitri Romaric Nguinwa and ...},
+  booktitle={Proceedings of the ACM Symposium on Document Engineering (DocEng)},
+  year={2026}
+}
+```
+
+The BibTeX entry will be updated with the final publication details after acceptance.
