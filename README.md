@@ -5,3 +5,246 @@ Graph-Based OCR Consolidation and Global Symbol–Tag Association
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)
+
+Implementation of the paper:
+
+**Towards Automated P&ID Digitization: Graph-Based OCR
+ Consolidation and Global Symbol–Tag Association**
+
+This repository provides an end-to-end framework for extracting engineering symbols and instrument tags from scanned P&ID diagrams and automatically associating them.
+
+The pipeline combines:
+
+- Tiled OCR using PP-OCRv5
+- OCR consolidation through duplicate removal and graph-based text merging
+- Symbol detection using RF-DETR
+- SAHI sliced inference for large engineering drawings
+- Global symbol–tag association using the Hungarian algorithm
+
+---
+
+## Repository Structure
+
+```text
+.
+├── pid_pipeline_.py
+├── requirements.txt
+├── install.sh
+├── dataset.yaml
+├── model/
+│   └── checkpoint_best_total.pth
+├── samples/
+└── README.md
+```
+
+---
+
+## Requirements
+
+The code was developed and tested with:
+
+- Python 3.10
+- PyTorch 2.8
+- PaddleOCR 3.4
+- RF-DETR 1.4
+- SAHI 0.11
+- Paddlepadlle 3.2.0 (cpu)
+
+---
+
+## Installation
+
+### Using the provided installation script
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+### Manual installation
+
+```bash
+python3.10 -m venv .venv
+
+source .venv/bin/activate
+
+pip install --upgrade pip
+
+pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0
+
+pip install -r requirements.txt
+```
+
+---
+
+## Running the Pipeline
+
+Run the complete OCR, symbol detection, and association pipeline:
+
+```bash
+python pid_pipeline_.py \
+    --image samples/100.jpg \
+    --yaml dataset.yaml \
+    --weights model/checkpoint_best_total.pth
+```
+
+### Arguments
+
+| Argument | Description |
+|-----------|-------------|
+| `--image` | Input P&ID image |
+| `--yaml` | Dataset YAML file containing class mappings |
+| `--weights` | RF-DETR checkpoint |
+| `--no-viz` | Disable generation of visualization images |
+
+---
+
+## Pipeline Overview
+
+### 1. Tiled OCR
+
+Large P&ID drawings are divided into overlapping tiles:
+
+- Tile size: 1280 × 1280 pixels
+- Overlap: 640 pixels
+
+PP-OCRv5 is applied independently to each tile.
+
+This strategy significantly reduces missed text detections compared with processing the entire drawing at once.
+
+---
+
+### 2. OCR Consolidation
+
+#### Duplicate Removal
+
+Overlapping tiles often produce duplicate OCR detections.
+
+Detections are clustered using:
+
+- Intersection-over-Union (IoU)
+- Bounding-box containment
+
+The highest-quality detection is retained.
+
+#### Graph-Based Text Merging
+
+Engineering tags frequently span multiple OCR boxes.
+
+Example:
+
+```text
+FIT
+101
+```
+
+is reconstructed as:
+
+```text
+FIT 101
+```
+
+A new bounding box enclosing the complete tag is then created.
+
+---
+
+### 3. Symbol Detection
+
+Engineering symbols are detected using a fine-tuned RF-DETR model.
+
+To improve performance on large drawings, SAHI sliced inference is applied using:
+
+- Slice size: 1280 × 1280 pixels
+- Overlap: 20%
+
+Using the same resolution during training and inference substantially reduces missed symbol detections.
+
+---
+
+### 4. Symbol–Tag Association
+
+Detected symbols and text candidates are associated using a minimum-cost bipartite matching formulation.
+
+The cost function combines:
+
+- Geometric proximity
+- Horizontal alignment
+- Spatial containment
+- Tag-pattern validation
+- Text completeness priors
+
+The globally optimal assignment is then computed using the Hungarian algorithm.
+
+---
+
+## Outputs
+
+For each processed image, a folder is created:
+
+```text
+results/<image_name>/
+```
+
+containing:
+
+| File | Description |
+|--------|--------|
+| `01_raw_ocr.png` | Raw OCR detections |
+| `02_cleaned_ocr.png` | OCR after consolidation |
+| `03_symbols.png` | Symbol detection results |
+| `04_associations.png` | Final symbol–tag associations |
+| `associations.xlsx` | Structured results in Excel format |
+| `associations.json` | Structured results in JSON format |
+
+---
+
+## Reproducing the Experiments
+
+### OCR Slicing
+
+To evaluate the tiled OCR strategy:
+
+1. Run OCR on the complete image.
+2. Run OCR using the tiled strategy.
+3. Compare the number of missed tags.
+
+The tiled approach significantly improves text completeness on large engineering drawings.
+
+---
+
+### RF-DETR Symbol Detection
+
+The RF-DETR detector was fine-tuned on the Dataset-P&ID benchmark for 10 epochs.
+
+Final test-set performance:
+
+| Metric | Value |
+|----------|----------|
+| mAP@50:95 | 97.99% |
+| mAP@50 | 99.97% |
+| Precision | 99.97% |
+| Recall | 99.00% |
+
+
+---
+
+### Symbol–Tag Association
+
+The final association stage links each detected symbol to its most likely instrument tag.
+
+Results can be inspected in:
+
+```text
+04_associations.png
+associations.xlsx
+associations.json
+```
+
+Each association contains:
+
+- Symbol class
+- Symbol confidence
+- OCR text
+- OCR confidence
+- Bounding boxes
+- Association cost
