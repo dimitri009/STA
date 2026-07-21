@@ -76,7 +76,25 @@ pip install -r requirements.txt
 ```
 
 ---
+## Pre-trained Model Weights
 
+The pre-trained **RF-DETR** model used in this project is available on Hugging Face:
+
+👉 **https://huggingface.co/dimtri009/rfdetr-pid-detector**
+
+### Download
+
+Download the checkpoint:
+
+```text
+checkpoint_best_total.pth
+```
+
+### Installation
+
+Create a `model` directory in the project root (if it does not already exist) and place the downloaded checkpoint inside.
+
+---
 ## Running the Pipeline
 
 Run the complete OCR, symbol detection, and association pipeline:
