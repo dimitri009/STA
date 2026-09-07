@@ -292,12 +292,11 @@ We gratefully acknowledge the authors and contributors of these projects for mak
 If you use this repository or the pre-trained model in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{mbakop2026symboltag,
-  title={Automatic Instrument-Tag Extraction and Association from Scanned P\&ID Drawings},
-  author={Mbakop Dimitri Romaric Nguinwa and ...},
-  booktitle={Proceedings of the ACM Symposium on Document Engineering (DocEng)},
+@inproceedings{dimitri2026towards,
+  title={Towards Automated P\&ID Digitization: Graph-Based OCR Consolidation and Global Symbol-Tag Association},
+  author={Dimitri Romaric, Nguinwa Mbakop and Marinai, Simone},
+  booktitle={Proceedings of the 2026 ACM Symposium on Document Engineering},
+  pages={1--4},
   year={2026}
 }
 ```
-
-The BibTeX entry will be updated with the final publication details after acceptance.
