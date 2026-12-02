@@ -292,11 +292,21 @@ We gratefully acknowledge the authors and contributors of these projects for mak
 If you use this repository or the pre-trained model in your research, please cite our paper:
 
 ```bibtex
-@inproceedings{dimitri2026towards,
-  title={Towards Automated P\&ID Digitization: Graph-Based OCR Consolidation and Global Symbol-Tag Association},
-  author={Dimitri Romaric, Nguinwa Mbakop and Marinai, Simone},
-  booktitle={Proceedings of the 2026 ACM Symposium on Document Engineering},
-  pages={1--4},
-  year={2026}
+@inproceedings{10.1145/3820755.3832800,
+author = {Dimitri Romaric, Nguinwa Mbakop and Marinai, Simone},
+title = {Towards Automated P&ID Digitization: Graph-Based OCR Consolidation and Global Symbol-Tag Association},
+year = {2026},
+isbn = {9798400727863},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3820755.3832800},
+doi = {10.1145/3820755.3832800},
+abstract = {Piping and Instrumentation Diagrams (P&IDs) are essential engineering documents, but many remain available only as scanned PDFs, limiting their integration into digital workflows. Automatic extraction of structured information from these drawings is challenging due to large document sizes, small text annotations, and ambiguous symbol-tag relationships.This paper presents an end-to-end framework for automatic instrument-tag extraction and association from scanned P&IDs. A tiled OCR strategy with graph-based text merging improves text completeness and reconstructs fragmented engineering tags. For symbol detection, an RF-DETR model fine-tuned on the Dataset-P&ID benchmark achieves 99.96\% mAP@50 and 99.97\% precision, while SAHI-based inference slicing improves performance on large drawings.To automate symbol-tag association, we formulate the problem as a minimum-cost bipartite matching task that combines geometric, semantic, and spatial cues and solves it globally using the Hungarian algorithm. Results on Dataset-P&ID demonstrate accurate tag reconstruction, highly reliable symbol-tag associations, and a substantial reduction in manual annotation effort, providing an effective foundation for large-scale P&ID digitization. The code is available at https://github.com/dimitri009/STA.},
+booktitle = {Proceedings of the 2026 ACM Symposium on Document Engineering},
+articleno = {26},
+numpages = {4},
+keywords = {Document Digitization, OCR, Engineering Drawing Analysis, Symbol Detection, Information Extraction, Hungarian Algorithm},
+location = {Fribourg, Switzerland},
+series = {DocEng '26}
 }
 ```
